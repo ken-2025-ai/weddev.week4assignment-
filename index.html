@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Responsive Layout Showcase</title>
+   <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- ===========================================
+         HEADER SECTION - FLEXBOX NAVIGATION
+    =========================================== -->
+    <header class="header">
+        <div class="header-container">
+            <div class="logo">LayoutMaster</div>
+            <nav class="nav">
+                <a href="#home">Home</a>
+                <a href="#about">About</a>
+                <a href="#services">Services</a>
+                <a href="#portfolio">Portfolio</a>
+                <a href="#contact">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ===========================================
+         MAIN CONTAINER - CSS GRID STRUCTURE
+    =========================================== -->
+    <main class="main-container">
+        
+        <!-- HERO SECTION - FLEXBOX CENTERED CONTENT -->
+        <section class="hero">
+            <h1>Modern CSS Layouts</h1>
+            <p>Showcasing the power of Flexbox and CSS Grid with responsive design principles. This layout adapts beautifully across all devices while maintaining visual hierarchy and user experience.</p>
+            <a href="#features" class="cta-button">Explore Features</a>
+        </section>
+
+        <!-- FEATURES SECTION - FLEXBOX CARDS -->
+        <section class="features" id="features">
+            <div class="feature-card">
+                <div class="feature-icon">🎨</div>
+                <h3>CSS Grid Mastery</h3>
+                <p>Advanced 2D layout techniques using CSS Grid for complex, responsive designs that maintain structure across all screen sizes.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📱</div>
+                <h3>Flexbox Precision</h3>
+                <p>Perfect alignment and distribution using Flexbox for 1D layouts, navigation bars, and flexible component arrangements.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🚀</div>
+                <h3>Responsive Design</h3>
+                <p>Mobile-first approach with thoughtful breakpoints and fluid typography that creates seamless experiences across devices.</p>
+            </div>
+        </section>
+
+        <!-- CONTENT AREA - GRID GALLERY -->
+        <section class="content">
+            <h2>Portfolio Showcase</h2>
+            <p>This content area demonstrates CSS Grid for gallery layouts within a flexible container. Each item showcases different aspects of modern web design, from typography to color theory and layout composition.</p>
+            
+            <div class="gallery">
+                <div class="gallery-item">Project Alpha</div>
+                <div class="gallery-item">Project Beta</div>
+                <div class="gallery-item">Project Gamma</div>
+                <div class="gallery-item">Project Delta</div>
+                <div class="gallery-item">Project Epsilon</div>
+                <div class="gallery-item">Project Zeta</div>
+            </div>
+
+            <p>The gallery above uses CSS Grid with auto-fit and minmax functions to create a responsive grid that adapts to available space. On larger screens, you'll see more columns, while smaller screens stack items appropriately.</p>
+        </section>
+
+        <!-- SIDEBAR - FLEXBOX VERTICAL LAYOUT -->
+        <aside class="sidebar">
+            <div class="sidebar-section">
+                <h3>Recent Updates</h3>
+                <ul class="sidebar-list">
+                    <li>Enhanced mobile responsiveness</li>
+                    <li>Added CSS Grid gallery</li>
+                    <li>Improved accessibility features</li>
+                    <li>Optimized performance</li>
+                    <li>Updated color palette</li>
+                </ul>
+            </div>
+            
+            <div class="sidebar-section">
+                <h3>Technologies Used</h3>
+                <ul class="sidebar-list">
+                    <li>CSS Grid Layout</li>
+                    <li>Flexbox</li>
+                    <li>Media Queries</li>
+                    <li>CSS Custom Properties</li>
+                    <li>Responsive Typography</li>
+                    <li>Modern CSS Features</li>
+                </ul>
+            </div>
+
+            <div class="sidebar-section">
+                <h3>Quick Stats</h3>
+                <ul class="sidebar-list">
+                    <li>100% Responsive Design</li>
+                    <li>3 Layout Breakpoints</li>
+                    <li>Zero JavaScript Required</li>
+                    <li>Semantic HTML5</li>
+                    <li>WCAG Accessibility</li>
+                </ul>
+            </div>
+        </aside>
+
+        <!-- FOOTER - FLEXBOX LAYOUT -->
+        <footer class="footer">
+            <div>&copy; 2024 LayoutMaster. Responsive CSS Assignment.</div>
+            <div class="footer-links">
+                <a href="#privacy">Privacy</a>
+                <a href="#terms">Terms</a>
+                <a href="#support">Support</a>
+                <a href="#github">GitHub</a>
+            </div>
+        </footer>
+    </main>
+</body>
+</html>

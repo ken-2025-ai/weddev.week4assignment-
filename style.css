@@ -1,0 +1,579 @@
+ 
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            /* Color Palette */
+            --primary-color: #6366f1;
+            --secondary-color: #8b5cf6;
+            --accent-color: #06b6d4;
+            --dark-bg: #1f2937;
+            --light-bg: #f8fafc;
+            --text-primary: #1f2937;
+            --text-secondary: #64748b;
+            --text-light: #ffffff;
+            
+            /* Typography */
+            --font-size-xl: clamp(2rem, 5vw, 4rem);
+            --font-size-lg: clamp(1.5rem, 4vw, 2.5rem);
+            --font-size-md: clamp(1rem, 2.5vw, 1.25rem);
+            --font-size-sm: clamp(0.875rem, 2vw, 1rem);
+            
+            /* Spacing */
+            --spacing-xs: 0.5rem;
+            --spacing-sm: 1rem;
+            --spacing-md: 2rem;
+            --spacing-lg: 4rem;
+            --spacing-xl: 6rem;
+            
+            /* Layout */
+            --max-width: 1200px;
+            --border-radius: 12px;
+            --shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            --shadow-hover: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-primary);
+            background: linear-gradient(135deg, var(--light-bg) 0%, #e2e8f0 100%);
+            min-height: 100vh;
+        }
+
+        /* ===========================================
+           HEADER SECTION - FLEXBOX LAYOUT
+        =========================================== */
+        .header {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: var(--text-light);
+            padding: var(--spacing-md) var(--spacing-sm);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: var(--shadow);
+        }
+
+        .header-container {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            /* FLEXBOX: Header layout with space-between */
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: var(--spacing-sm);
+        }
+
+        .logo {
+            font-size: var(--font-size-lg);
+            font-weight: bold;
+            background: linear-gradient(45deg, #ffffff, #e2e8f0);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* FLEXBOX: Navigation menu */
+        .nav {
+            display: flex;
+            gap: var(--spacing-md);
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .nav a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 500;
+            padding: var(--spacing-xs) var(--spacing-sm);
+            border-radius: var(--border-radius);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nav a::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.2);
+            transition: left 0.3s ease;
+        }
+
+        .nav a:hover::before {
+            left: 0;
+        }
+
+        .nav a:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        /* ===========================================
+           MAIN CONTAINER - CSS GRID LAYOUT
+        =========================================== */
+        .main-container {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: var(--spacing-lg) var(--spacing-sm);
+            /* CSS GRID: Main layout structure */
+            display: grid;
+            grid-template-columns: 1fr 300px;
+            grid-template-rows: auto auto 1fr auto;
+            grid-template-areas:
+                "hero hero"
+                "features features"
+                "content sidebar"
+                "footer footer";
+            gap: var(--spacing-lg);
+            min-height: calc(100vh - 120px);
+        }
+
+        /* ===========================================
+           HERO SECTION - FLEXBOX CENTERED CONTENT
+        =========================================== */
+        .hero {
+            grid-area: hero;
+            background: linear-gradient(135deg, var(--accent-color), var(--primary-color));
+            color: var(--text-light);
+            padding: var(--spacing-xl) var(--spacing-md);
+            border-radius: var(--border-radius);
+            text-align: center;
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+            /* FLEXBOX: Center content vertically and horizontally */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: var(--spacing-md);
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
+            background-size: 30px 30px;
+            animation: float 20s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            33% { transform: translate(30px, -30px) rotate(120deg); }
+            66% { transform: translate(-20px, 20px) rotate(240deg); }
+        }
+
+        .hero h1 {
+            font-size: var(--font-size-xl);
+            font-weight: bold;
+            margin-bottom: var(--spacing-sm);
+            z-index: 1;
+            position: relative;
+        }
+
+        .hero p {
+            font-size: var(--font-size-md);
+            opacity: 0.9;
+            max-width: 600px;
+            z-index: 1;
+            position: relative;
+        }
+
+        .cta-button {
+            background: rgba(255, 255, 255, 0.2);
+            color: var(--text-light);
+            padding: var(--spacing-sm) var(--spacing-md);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: var(--border-radius);
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            z-index: 1;
+            position: relative;
+            backdrop-filter: blur(10px);
+        }
+
+        .cta-button:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        /* ===========================================
+           FEATURES SECTION - FLEXBOX CARDS
+        =========================================== */
+        .features {
+            grid-area: features;
+            /* FLEXBOX: Responsive card layout */
+            display: flex;
+            gap: var(--spacing-md);
+            flex-wrap: wrap;
+            justify-content: space-between;
+        }
+
+        .feature-card {
+            background: white;
+            padding: var(--spacing-md);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+            /* FLEXBOX: Flexible card sizing */
+            flex: 1;
+            min-width: 280px;
+            max-width: 350px;
+            /* FLEXBOX: Card content layout */
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-sm);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            /* FLEXBOX: Center icon */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: white;
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .feature-card h3 {
+            font-size: var(--font-size-md);
+            color: var(--text-primary);
+            margin-bottom: var(--spacing-xs);
+        }
+
+        .feature-card p {
+            color: var(--text-secondary);
+            font-size: var(--font-size-sm);
+            flex-grow: 1;
+        }
+
+        /* ===========================================
+           CONTENT AREA - GRID LAYOUT
+        =========================================== */
+        .content {
+            grid-area: content;
+            background: white;
+            padding: var(--spacing-md);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+        }
+
+        .content h2 {
+            font-size: var(--font-size-lg);
+            margin-bottom: var(--spacing-md);
+            color: var(--text-primary);
+            position: relative;
+        }
+
+        .content h2::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            border-radius: 2px;
+        }
+
+        /* CSS GRID: Gallery layout within content */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: var(--spacing-sm);
+            margin: var(--spacing-md) 0;
+        }
+
+        .gallery-item {
+            aspect-ratio: 16/9;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border-radius: var(--border-radius);
+            /* FLEXBOX: Center gallery item content */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.05);
+            box-shadow: var(--shadow-hover);
+        }
+
+        /* ===========================================
+           SIDEBAR - FLEXBOX VERTICAL LAYOUT
+        =========================================== */
+        .sidebar {
+            grid-area: sidebar;
+            /* FLEXBOX: Vertical sidebar layout */
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-md);
+        }
+
+        .sidebar-section {
+            background: white;
+            padding: var(--spacing-md);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+        }
+
+        .sidebar-section h3 {
+            font-size: var(--font-size-md);
+            margin-bottom: var(--spacing-sm);
+            color: var(--text-primary);
+        }
+
+        .sidebar-list {
+            list-style: none;
+            /* FLEXBOX: Sidebar list layout */
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-xs);
+        }
+
+        .sidebar-list li {
+            padding: var(--spacing-xs) 0;
+            border-bottom: 1px solid #e2e8f0;
+            transition: all 0.3s ease;
+        }
+
+        .sidebar-list li:hover {
+            padding-left: var(--spacing-xs);
+            color: var(--primary-color);
+        }
+
+        .sidebar-list li:last-child {
+            border-bottom: none;
+        }
+
+        /* ===========================================
+           FOOTER - FLEXBOX LAYOUT
+        =========================================== */
+        .footer {
+            grid-area: footer;
+            background: var(--dark-bg);
+            color: var(--text-light);
+            padding: var(--spacing-md);
+            border-radius: var(--border-radius);
+            /* FLEXBOX: Footer content layout */
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: var(--spacing-sm);
+        }
+
+        .footer-links {
+            /* FLEXBOX: Footer navigation */
+            display: flex;
+            gap: var(--spacing-md);
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: var(--text-light);
+            text-decoration: none;
+            opacity: 0.8;
+            transition: opacity 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            opacity: 1;
+        }
+
+        /* ===========================================
+           RESPONSIVE MEDIA QUERIES
+        =========================================== */
+
+        /* Tablet Layout (768px and below) */
+        @media (max-width: 768px) {
+            .main-container {
+                /* RESPONSIVE GRID: Switch to single column */
+                grid-template-columns: 1fr;
+                grid-template-areas:
+                    "hero"
+                    "features"
+                    "content"
+                    "sidebar"
+                    "footer";
+                gap: var(--spacing-md);
+                padding: var(--spacing-md) var(--spacing-sm);
+            }
+
+            .features {
+                /* RESPONSIVE FLEXBOX: Stack cards vertically on tablet */
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .feature-card {
+                max-width: 100%;
+                min-width: auto;
+            }
+
+            .header-container {
+                /* RESPONSIVE FLEXBOX: Stack header elements */
+                flex-direction: column;
+                gap: var(--spacing-sm);
+                text-align: center;
+            }
+
+            .nav {
+                justify-content: center;
+                gap: var(--spacing-sm);
+            }
+
+            .gallery {
+                /* RESPONSIVE GRID: Fewer columns on tablet */
+                grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            }
+
+            .footer {
+                /* RESPONSIVE FLEXBOX: Stack footer content */
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        /* Mobile Layout (480px and below) */
+        @media (max-width: 480px) {
+            :root {
+                /* Responsive typography scaling */
+                --font-size-xl: 2.5rem;
+                --font-size-lg: 2rem;
+                --font-size-md: 1.125rem;
+                --font-size-sm: 1rem;
+            }
+
+            .main-container {
+                padding: var(--spacing-sm);
+                gap: var(--spacing-sm);
+            }
+
+            .hero {
+                padding: var(--spacing-md) var(--spacing-sm);
+            }
+
+            .nav {
+                /* RESPONSIVE FLEXBOX: Wrap navigation on mobile */
+                gap: var(--spacing-xs);
+                justify-content: center;
+            }
+
+            .nav a {
+                padding: var(--spacing-xs);
+                font-size: var(--font-size-sm);
+            }
+
+            .features {
+                gap: var(--spacing-sm);
+            }
+
+            .feature-card {
+                padding: var(--spacing-sm);
+            }
+
+            .gallery {
+                /* RESPONSIVE GRID: Single column on mobile */
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar {
+                gap: var(--spacing-sm);
+            }
+
+            .sidebar-section {
+                padding: var(--spacing-sm);
+            }
+
+            .footer-links {
+                flex-direction: column;
+                gap: var(--spacing-xs);
+            }
+        }
+
+        /* Large Desktop (1200px and above) */
+        @media (min-width: 1200px) {
+            .main-container {
+                /* Enhanced grid for large screens */
+                grid-template-columns: 1fr 350px;
+                gap: var(--spacing-xl);
+            }
+
+            .features {
+                /* More spacing on large screens */
+                gap: var(--spacing-lg);
+            }
+        }
+
+        /* ===========================================
+           ACCESSIBILITY & ANIMATIONS
+        =========================================== */
+        
+        /* Reduced motion for accessibility */
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+        }
+
+        /* Focus styles for keyboard navigation */
+        a:focus,
+        button:focus {
+            outline: 2px solid var(--accent-color);
+            outline-offset: 2px;
+        }
+
+        /* Print styles */
+        @media print {
+            .header {
+                position: static;
+                box-shadow: none;
+            }
+            
+            .hero::before {
+                display: none;
+            }
+            
+            .main-container {
+                grid-template-columns: 1fr;
+                grid-template-areas:
+                    "hero"
+                    "content"
+                    "sidebar"
+                    "features"
+                    "footer";
+            }
+        }
